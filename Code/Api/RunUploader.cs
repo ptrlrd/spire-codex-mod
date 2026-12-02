@@ -313,8 +313,7 @@ public sealed class RunUploader : IDisposable
         try
         {
             if (string.IsNullOrEmpty(Config.SteamId)) return null;
-            var dir = Path.Combine(
-                System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "SpireCodex");
+            var dir = global::SpireCodex.Core.DataDir.Root;
             return Path.Combine(dir, $"uploaded-{Config.SteamId}.txt");
         }
         catch { return null; }
@@ -362,9 +361,7 @@ public sealed class RunUploader : IDisposable
     {
         try
         {
-            var dir = Path.Combine(
-                System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
-                "SpireCodex");
+            var dir = global::SpireCodex.Core.DataDir.Root;
             return Path.Combine(dir, $"backfill-{Config.SteamId}.done");
         }
         catch

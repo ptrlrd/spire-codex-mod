@@ -87,8 +87,7 @@ public static class SteamAuth
     }
 
     private static string TokenPath() => Path.Combine(
-        System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
-        "SpireCodex", "auth.json");
+        global::SpireCodex.Core.DataDir.Root, "auth.json");
 
     private static void Diag(string msg)
     {

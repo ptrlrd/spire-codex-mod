@@ -175,8 +175,7 @@ public partial class FirstTips : CanvasLayer
         try
         {
             return Path.Combine(
-                System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
-                "SpireCodex", "tips-seen");
+                global::SpireCodex.Core.DataDir.Root, "tips-seen");
         }
         catch { return null; }
     }

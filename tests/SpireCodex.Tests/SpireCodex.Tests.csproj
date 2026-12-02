@@ -26,8 +26,13 @@
     <Compile Include="../../Code/Core/Reflect.cs" Link="Core/Reflect.cs" />
     <Compile Include="../../Code/Replay/SphereRows.cs" Link="Replay/SphereRows.cs" />
     <Compile Include="../../Code/Replay/UnlockStateRow.cs" Link="Replay/UnlockStateRow.cs" />
+    <Compile Include="../../Code/Replay/ModifierPropsRow.cs" Link="Replay/ModifierPropsRow.cs" />
+    <Compile Include="../../Code/Replay/PlaybackLink.cs" Link="Replay/PlaybackLink.cs" />
     <Compile Include="../../Code/Replay/LiveCards.cs" Link="Replay/LiveCards.cs" />
     <Compile Include="../../Code/Replay/ShopRows.cs" Link="Replay/ShopRows.cs" />
     <Compile Include="../../Code/Replay/CardCosts.cs" Link="Replay/CardCosts.cs" />
+    <Compile Include="../../Code/Replay/CoopRows.cs" Link="Replay/CoopRows.cs" />
+    <Compile Include="../../Code/Replay/NetActionRows.cs" Link="Replay/NetActionRows.cs" />
+    <Compile Include="../../Code/Core/DataDir.cs" Link="Core/DataDir.cs" />
   </ItemGroup>
 </Project>

@@ -241,8 +241,7 @@ public partial class DamageMeter : Node
     {
         try
         {
-            var dir = Path.Combine(
-                System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData), "SpireCodex");
+            var dir = global::SpireCodex.Core.DataDir.Root;
             return Path.Combine(dir, "damage-meter-pos.json");
         }
         catch { return null; }

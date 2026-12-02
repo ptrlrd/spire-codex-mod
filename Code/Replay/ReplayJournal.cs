@@ -307,7 +307,48 @@ internal sealed class ReplayJournal : IDisposable
                 }
                 w.WriteEndArray();
                 break;
+            // v10 action stream: the game's net structs as nested objects and mixed lists
+            // (NetActionRows). Only those rows produce these two types.
+            case Dictionary<string, object?> map:
+                w.WritePropertyName(key);
+                WriteValue(w, map);
+                break;
+            case List<object?> list:
+                w.WritePropertyName(key);
+                WriteValue(w, list);
+                break;
             default: w.WriteString(key, value.ToString()); break;
+        }
+    }
+
+    private static void WriteValue(Utf8JsonWriter w, object? value)
+    {
+        switch (value)
+        {
+            case null: w.WriteNullValue(); break;
+            case string s: w.WriteStringValue(s); break;
+            case bool b: w.WriteBooleanValue(b); break;
+            case int i: w.WriteNumberValue(i); break;
+            case long l: w.WriteNumberValue(l); break;
+            case double d: w.WriteNumberValue(d); break;
+            case float f: w.WriteNumberValue(f); break;
+            case decimal m: w.WriteNumberValue(m); break;
+            case Dictionary<string, object?> map:
+                w.WriteStartObject();
+                foreach (var (k, v) in map)
+                {
+                    if (v == null) continue;
+                    w.WritePropertyName(k);
+                    WriteValue(w, v);
+                }
+                w.WriteEndObject();
+                break;
+            case List<object?> list:
+                w.WriteStartArray();
+                foreach (var item in list) WriteValue(w, item);
+                w.WriteEndArray();
+                break;
+            default: w.WriteStringValue(value.ToString()); break;
         }
     }
 

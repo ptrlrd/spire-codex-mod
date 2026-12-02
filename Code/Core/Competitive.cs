@@ -63,8 +63,7 @@ public static class Competitive
     }
 
     private static readonly string MarkerPath = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "SpireCodex", "competitive-disabled.txt");
+        global::SpireCodex.Core.DataDir.Root, "competitive-disabled.txt");
 
     private static bool? _applied;
     private static bool _inRun;

@@ -339,8 +339,7 @@ internal static class ReplayUploader
         try
         {
             if (string.IsNullOrEmpty(Config.SteamId)) return null;
-            var dir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SpireCodex");
+            var dir = global::SpireCodex.Core.DataDir.Root;
             return Path.Combine(dir, $"replays-{kind}-{Config.SteamId}.txt");
         }
         catch { return null; }

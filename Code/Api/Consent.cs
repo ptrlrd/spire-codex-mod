@@ -124,6 +124,5 @@ public static class Consent
     }
 
     private static string StorePath() => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-        "SpireCodex", "consent.json");
+        global::SpireCodex.Core.DataDir.Root, "consent.json");
 }

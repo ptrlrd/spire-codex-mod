@@ -429,8 +429,7 @@ public partial class WelcomeCard : CanvasLayer
         try
         {
             return Path.Combine(
-                System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
-                "SpireCodex", "welcome-seen");
+                global::SpireCodex.Core.DataDir.Root, "welcome-seen");
         }
         catch { return null; }
     }
