@@ -14,6 +14,7 @@ public static class CompetitiveStart
     public static void Send(string seed, long startTime, string? character, string? gameMode,
         int ascension, int playerCount, int modifiers)
     {
+        if (!Core.UploadProfiles.AllowsCurrent()) return;
         var body = JsonSerializer.Serialize(new
         {
             seed,

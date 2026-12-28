@@ -8,6 +8,12 @@ public sealed class SpireCodexConfig : SimpleModConfig
     [ConfigSection("RunTracking")]
     public static bool UploadRuns { get; set; } = false;
 
+    public static bool UploadProfileOne { get; set; } = true;
+
+    public static bool UploadProfileTwo { get; set; } = true;
+
+    public static bool UploadProfileThree { get; set; } = true;
+
     public static bool BackfillHistory { get; set; } = true;
 
     public static bool RecordReplays { get; set; } = true;

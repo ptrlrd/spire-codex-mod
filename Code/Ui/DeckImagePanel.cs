@@ -913,6 +913,12 @@ public partial class DeckImagePanel : CanvasLayer
         _content.AddChild(SettingCheck(Loc.T("deck_toggle_live_status"), () => SpireCodexConfig.ShareLiveStatus, v => SpireCodexConfig.ShareLiveStatus = v, Loc.T("set_live_help")));
         _content.AddChild(FeatureCheck(Features.RunCard));
 
+        Section(Loc.T("set_profiles_head"));
+        Help(Loc.T("set_profiles_help"));
+        _content.AddChild(SettingCheck(Loc.F("deck_import_profile", 1), () => SpireCodexConfig.UploadProfileOne, v => SpireCodexConfig.UploadProfileOne = v));
+        _content.AddChild(SettingCheck(Loc.F("deck_import_profile", 2), () => SpireCodexConfig.UploadProfileTwo, v => SpireCodexConfig.UploadProfileTwo = v));
+        _content.AddChild(SettingCheck(Loc.F("deck_import_profile", 3), () => SpireCodexConfig.UploadProfileThree, v => SpireCodexConfig.UploadProfileThree = v));
+
         Section(Loc.T("set_backfill_head"));
         Help(Loc.T("set_backfill_help"));
         _content.AddChild(BuildBackfillRow());
