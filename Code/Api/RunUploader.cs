@@ -130,6 +130,11 @@ public sealed class RunUploader : IDisposable
             lock (_heldForConsent) _heldForConsent.Add(Path.GetFullPath(path));
             return;
         }
+        if (_root is { } saveRoot && !Core.UploadProfiles.AllowsRunFile(saveRoot, path))
+        {
+            MainFile.Logger.Info($"upload {Path.GetFileName(path)}: skipped, its profile is set not to upload");
+            return;
+        }
         if (!_dispatched.Add(Path.GetFullPath(path))) return;
         EnsureLedgerLoaded();
         if (AlreadyUploaded(Path.GetFullPath(path))) return;
@@ -224,8 +229,10 @@ public sealed class RunUploader : IDisposable
                 return;
             }
 
-            var files = Directory.GetFiles(root, "*.run", SearchOption.AllDirectories);
-            MainFile.Logger.Info($"backfill: scanning {files.Length} run files...");
+            var all = Directory.GetFiles(root, "*.run", SearchOption.AllDirectories);
+            var files = Array.FindAll(all, f => Core.UploadProfiles.AllowsRunFile(root, f));
+            MainFile.Logger.Info($"backfill: scanning {files.Length} run files" +
+                     $" ({all.Length - files.Length} left out by the profile setting)...");
 
             _bfTotal = files.Length;
             _bfDone = 0;
@@ -250,6 +257,8 @@ public sealed class RunUploader : IDisposable
 
                         _dispatched.Add(full);
                         await PaceAsync().ConfigureAwait(false);
+                        // Again: pacing makes a backfill long enough to change the setting during it.
+                        if (!Core.UploadProfiles.AllowsRunFile(root, file)) return;
                         var r = await _client
                             .UploadRunAsync(json, Config.SteamId, Config.Username, _sts2Version)
                             .ConfigureAwait(false);

@@ -113,6 +113,8 @@ public static class Competitive
         var mods = OtherMods();
         if (mods.Count > 0)
             return new Verdict(State.Flagged, "mods", string.Join(", ", mods), _crashes);
+        if (!UploadProfiles.AllowsCurrent())
+            return new Verdict(State.Flagged, "profile", null, _crashes);
         if (!SpireCodexConfig.UploadRuns || !SpireCodexConfig.RecordReplays || !SpireCodexConfig.UploadReplays
             || !Consent.ReplaysGranted || !SteamAuth.IsSignedIn)
             return new Verdict(State.Flagged, "uploads", null, _crashes);

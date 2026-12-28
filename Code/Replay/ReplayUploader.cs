@@ -137,6 +137,9 @@ internal static class ReplayUploader
     {
         try
         {
+            // Again: a sweep or backfill can still be running when the setting changes.
+            if (Api.RunUploader.FindSaveRoot() is not { } root
+                || !Core.UploadProfiles.AllowsRunFile(root, run)) return null;
             var runJson = await File.ReadAllTextAsync(run).ConfigureAwait(false);
             var up = await client
                 .UploadRunAsync(runJson, Config.SteamId, Config.Username, Core.Sts2Version.Current)
@@ -179,8 +182,11 @@ internal static class ReplayUploader
             var stamp = name.Substring(dash + 1);
             var root = Api.RunUploader.FindSaveRoot();
             if (root == null) return null;
-            foreach (var f in Directory.GetFiles(root, stamp + ".run", SearchOption.AllDirectories))
-                return f;
+            // The stamp does not name a profile, so if any copy of the run sits in an excluded
+            // profile the journal stays local.
+            var found = Directory.GetFiles(root, stamp + ".run", SearchOption.AllDirectories);
+            if (found.Length > 0 && Array.TrueForAll(found, f => Core.UploadProfiles.AllowsRunFile(root, f)))
+                return found[0];
         }
         catch { }
         return null;

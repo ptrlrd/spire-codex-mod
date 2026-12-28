@@ -71,7 +71,9 @@ public static class PresencePublisher
     private static async Task TickAsync(SpireCodexClient client)
     {
         var s = LiveStateProducer.Latest;
-        var live = s is { Status: "ok", InRun: true, IsGameOver: false }
+        var profileAllowed = Core.UploadProfiles.AllowsCurrent();
+        var live = profileAllowed
+                   && s is { Status: "ok", InRun: true, IsGameOver: false }
                    && SpireCodexConfig.ShareLiveStatus
                    && Config.UploadRuns
                    && Consent.Granted;
@@ -86,7 +88,8 @@ public static class PresencePublisher
             // ended ping: the heartbeat is gated off once IsGameOver, so this is its carrier.
             if (_published)
             {
-                var end = s?.Death is { } de
+                // An excluded profile's death must not ride out on an earlier profile's ping.
+                var end = profileAllowed && s?.Death is { } de
                     ? JsonSerializer.Serialize(new { ended = true, death = new { by = de.By, line = de.Line } })
                     : "{\"ended\":true}";
                 if (await client.PostPresenceAsync(end).ConfigureAwait(false)) _published = false;

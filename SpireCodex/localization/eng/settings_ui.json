@@ -3,6 +3,9 @@
 
   "SPIRECODEX-RUN_TRACKING.title": "Run Tracking",
   "SPIRECODEX-UPLOAD_RUNS.title": "Upload your finished runs to spire-codex.com",
+  "SPIRECODEX-UPLOAD_PROFILE_ONE.title": "Upload runs from profile 1",
+  "SPIRECODEX-UPLOAD_PROFILE_TWO.title": "Upload runs from profile 2",
+  "SPIRECODEX-UPLOAD_PROFILE_THREE.title": "Upload runs from profile 3",
   "SPIRECODEX-BACKFILL_HISTORY.title": "Also upload your existing past runs (one time)",
   "SPIRECODEX-RECORD_REPLAYS.title": "Record a detailed replay of each run on your own machine",
   "SPIRECODEX-UPLOAD_REPLAYS.title": "Also upload those replays so your run page can play them back",

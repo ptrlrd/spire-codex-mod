@@ -3,6 +3,9 @@
 
   "SPIRECODEX-RUN_TRACKING.title": "Suivi des parties",
   "SPIRECODEX-UPLOAD_RUNS.title": "Envoyez vos parties terminées sur spire-codex.com",
+  "SPIRECODEX-UPLOAD_PROFILE_ONE.title": "Envoyer les parties du profil 1",
+  "SPIRECODEX-UPLOAD_PROFILE_TWO.title": "Envoyer les parties du profil 2",
+  "SPIRECODEX-UPLOAD_PROFILE_THREE.title": "Envoyer les parties du profil 3",
   "SPIRECODEX-BACKFILL_HISTORY.title": "Envoyer aussi vos anciennes parties existantes (une seule fois)",
   "SPIRECODEX-RECORD_REPLAYS.title": "Enregistrer une relecture détaillée de chaque partie sur ta machine",
   "SPIRECODEX-UPLOAD_REPLAYS.title": "Envoyer aussi ces relectures pour que ta page de partie puisse les rejouer",

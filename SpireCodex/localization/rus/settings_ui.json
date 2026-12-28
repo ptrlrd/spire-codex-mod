@@ -3,6 +3,9 @@
 
   "SPIRECODEX-RUN_TRACKING.title": "Отслеживание вылазок",
   "SPIRECODEX-UPLOAD_RUNS.title": "Загружать завершенные вылазки на spire-codex.com",
+  "SPIRECODEX-UPLOAD_PROFILE_ONE.title": "Отправлять забеги из профиля 1",
+  "SPIRECODEX-UPLOAD_PROFILE_TWO.title": "Отправлять забеги из профиля 2",
+  "SPIRECODEX-UPLOAD_PROFILE_THREE.title": "Отправлять забеги из профиля 3",
   "SPIRECODEX-BACKFILL_HISTORY.title": "Также загрузить ваши прошлые вылазки (один раз)",
   "SPIRECODEX-RECORD_REPLAYS.title": "Записывать подробный повтор каждого забега на вашем компьютере",
   "SPIRECODEX-UPLOAD_REPLAYS.title": "Также загружать эти повторы, чтобы страница забега могла их воспроизводить",

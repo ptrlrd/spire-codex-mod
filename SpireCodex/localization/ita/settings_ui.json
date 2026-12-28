@@ -3,6 +3,9 @@
 
   "SPIRECODEX-RUN_TRACKING.title": "Tracciamento partite",
   "SPIRECODEX-UPLOAD_RUNS.title": "Invia le tue partite completate a spire-codex.com",
+  "SPIRECODEX-UPLOAD_PROFILE_ONE.title": "Carica le partite del profilo 1",
+  "SPIRECODEX-UPLOAD_PROFILE_TWO.title": "Carica le partite del profilo 2",
+  "SPIRECODEX-UPLOAD_PROFILE_THREE.title": "Carica le partite del profilo 3",
   "SPIRECODEX-BACKFILL_HISTORY.title": "Invia anche le tue partite passate esistenti (una volta sola)",
   "SPIRECODEX-RECORD_REPLAYS.title": "Registra un replay dettagliato di ogni run sul tuo computer",
   "SPIRECODEX-UPLOAD_REPLAYS.title": "Carica anche quei replay, così la pagina della run può riprodurli",
